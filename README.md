@@ -251,6 +251,18 @@ Potential future enhancements include:
 
 ---
 
+# Author
+
+**Kelvin Oppong Agyeman**
+
+Software Engineer | Backend Development
+
+- **GitHub:** [GitHub Profile](https://github.com/kelvin-agyeman)
+- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/kelvin-agyeman-83b2142a7)
+- **Email:** kelvinagyeman11@gmail.com
+
+---
+
 ## License
 
 This project is licensed under the MIT License.

@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  title: Exam Room Allocation System API
+  title: ExamGrid API
   version: 1.0.0
   description: "Production-ready RESTful API for automated exam scheduling, room allocation, and personalized examination venue lookup within academic institutions."
   contact:
