@@ -1,253 +1,598 @@
-# Exam Room Allocation System
+# Exam Room Allocation System (ExamGrid)
 
-[![Node.js Version](https://img.shields.io/badge/node-22.x-green.svg)](https://nodejs.org)
-[![NPM Version](https://img.shields.io/badge/npm-10.x-red.svg)](https://nodejs.org)
-[![Express Framework](https://img.shields.io/badge/express-5.x-blue.svg)](https://expressjs.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/Node.js-22.x-green.svg)](https://nodejs.org) [![Express](https://img.shields.io/badge/Express-5.x-blue.svg)](https://expressjs.com) [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org) [![React](https://img.shields.io/badge/React-19.x-61DAFB.svg)](https://react.dev) [![MongoDB](https://img.shields.io/badge/MongoDB-Database-green.svg)](https://www.mongodb.com) [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> ExamGrid is a full-stack examination management platform that automates exam scheduling and room allocation for academic institutions. It helps students find their personalized exam venues and enables staff and administrators to manage examinations and user accounts.
 
 ## Overview
 
-The **Exam Room Allocation System** is a RESTful API designed to digitize and automate the process of examination scheduling and room allocation within academic institutions.
+The Exam Room Allocation System addresses the problem of students physically searching for their allocated examination rooms or relying on static PDF schedules. ExamGrid provides personalized exam information, including course details, date, time, exam type, room, and room location.
 
-The system addresses the common challenge of students physically searching for their allocated examination rooms on classroom doors or static PDF documents before examinations. This often results in overcrowding, confusion, unnecessary stress, and disruptions during examinations. By providing students with instant access to their personalized exam schedules and allocated venues, the system significantly improves the examination experience while streamlining exam management for staff.
+The application supports three main roles: students, staff, and administrators. Students can register, sign in, search their examinations, filter upcoming or completed papers, and manage profile-change requests. Staff members can create, edit, and delete examinations and allocate index-number ranges to rooms. Administrators can manage students and staff accounts and approve student profile-change requests.
 
-The API follows industry-standard backend development practices and provides a scalable, secure, and maintainable architecture suitable for future expansion.
+The system uses JWT authentication stored in HTTP-only cookies, role-based route protection, request validation, password hashing, email-based password recovery, centralized error handling, rate limiting, and Swagger documentation.
 
----
+## Live Demo
 
-## Core Features
+- **Application:** [ExamGrid](https://exam-grid-ten.vercel.app)
+- **API:** [Backend API](https://exam-room-allocation.onrender.com)
+- **API Documentation:** [Swagger Documentation](https://exam-room-allocation.onrender.com/api-docs)
 
-- Student, Staff, and Administrator authentication
-- Role-based access control
-- Exam creation and management
-- Automatic room allocation using index number ranges
-- Personalized exam lookup for students
-- Dynamic exam status calculation (Upcoming, Ongoing, Completed)
-- Search and filtering of examinations
-- Student profile update request and approval workflow
-- Forgot and Reset Password functionality
-- Request validation and sanitization
-- Centralized error handling
-- Interactive API documentation using OpenAPI/Swagger
-- Secure cookie-based authentication
-- Database integration and persistence
+## Screenshots
 
----
+### Student Login
 
-## Technical Highlights
+![Student Login](./screenshots/ExamGrid-Student-Login.png)
 
-- JWT Authentication with HTTP-only cookies
-- MongoDB data modeling with Mongoose
-- Express Validator request validation
-- Role-based authorization
-- Password hashing using bcrypt
-- Email delivery using Brevo
-- Centralized error handling middleware
-- OpenAPI 3.0 documentation with Swagger UI
+### Student Dashboard
 
----
+![Student Dashboard](./screenshots/ExamGrid-Student-Dashboard.png)
 
-## Architecture
+### Staff Dashboard
 
-The application follows a layered architecture to promote separation of concerns, maintainability, and scalability.
+![Staff Dashboard](./screenshots/ExamGrid-Staff-Dashboard.png)
 
-- **Routes** define API endpoints and route incoming requests to the appropriate controllers.
-- **Controllers** handle incoming requests, coordinate application flow, implement business logic, and generate responses.
-- **Models** define database schemas and manage interactions with MongoDB.
-- **Middleware** provides authentication, authorization, validation, rate limiting, and centralized error handling.
-- **Validators** contain request validation rules using Express Validator to ensure incoming data is valid before reaching the controllers.
-- **Services** encapsulate reusable business logic such as email delivery and other application services, keeping controllers clean and maintainable.
-- **Utilities** provide reusable helper functions including JWT generation, cookie management, password hashing, token generation, and other shared utilities.
+### Assign New Exam
 
-This architecture promotes clean code, reusability, easier testing, and long-term maintainability.
+![Assign New Exam](./screenshots/Assign-New-Exam.png)
 
----
+### Administrator Dashboard
 
-## Tech Stack
+![Administrator Dashboard](./screenshots/ExamGrid-Admin-Dashboard.png)
 
-### Language
+### Password Recovery
 
-- JavaScript (ES Modules)
+![Forgot and Reset Password](./screenshots/ExamGrid-Forgot-Password.png)
 
-### Runtime Environment
+## Table of Contents
 
-- Node.js
-
-### Backend Framework
-
-- Express.js
-
-### Database
-
-- MongoDB
-- Mongoose
-
-### Authentication
-
-- JSON Web Tokens (JWT)
-- HTTP-only Cookies
-
-### Validation
-
-- Express Validator
-
-### Email Service
-
-- Brevo
-
-### API Documentation
-
-- OpenAPI 3.0
-- Swagger UI
-
-### Deployment
-
-The frontend was deployed on Vercel
-
-The backend was deploed on Render
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Project Structure](#project-structure)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Environment Variables](#environment-variables)
+- [Running the Project](#running-the-project)
+- [API Documentation](#api-documentation)
+- [Authentication and Security](#authentication-and-security)
+- [Application Workflow](#application-workflow)
+- [Database Design](#database-design)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Available Scripts](#available-scripts)
+- [Future Improvements](#future-improvements)
+- [Contributions](#contributions)
+- [Author](#author)
+- [License](#license)
 
 ---
 
-## Requirements
+# Features
 
-Before running the project locally, ensure the following software is installed:
+ExamGrid provides functionality for three main user roles: students, staff, and administrators.
 
-- Node.js (v22 or later)
-- npm (v10 or later)
-- Git
-- MongoDB (or MongoDB Atlas)
+## Authentication and Authorization
+
+- Separate student, staff, and administrator login flows.
+- Student self-registration.
+- Administrator-controlled staff registration.
+- JWT authentication using HTTP-only cookies.
+- Forgot-password and reset-password workflows.
+- Password hashing with bcrypt.
+- Role-based access control for protected API routes.
+- Secure logout for every user role.
+
+## Student Features
+
+- Search examinations using course code or course title.
+- Filter examinations by status, exam type, and viewing period.
+- View upcoming, ongoing, and completed examinations.
+- View exam date, start time, end time, and exam type.
+- View the assigned room and room location based on index-number ranges.
+- Update supported profile information.
+- Submit a request to change the index number, department, program, or level.
+- View and use the student profile page.
+- Recover a forgotten password through email.
+
+## Staff Features
+
+- View staff details on the profile page.
+- Create examinations with course, department, program, level, date, time, and exam type.
+- Allocate one or more index-number ranges to rooms and locations.
+- View examinations created by the authenticated staff member.
+- Search and filter posted examinations.
+- Edit existing examination details.
+- Delete examinations.
+
+## Administrator Features
+
+- View platform student and staff accounts.
+- View individual student or staff details.
+- Update staff account information.
+- Delete staff or student accounts.
+- Review pending student profile-change requests.
+- Approve edit requests and apply the updated student details.
+- Register staff accounts.
+
+## System Features
+
+- Dynamic exam-status calculation as upcoming, ongoing, or completed.
+- Personalized results based on the student's department, program, level, and index number.
+- Rate limiting on authentication and password-recovery endpoints.
+- Centralized API validation and error handling.
+- Interactive Swagger/OpenAPI documentation.
+- Secure CORS configuration and HTTP security headers.
 
 ---
 
-## Installation
+# Technology Stack
 
-### Clone the repository
+The project uses the following technologies and services.
+
+## Frontend
+
+| Technology              | Purpose                                    |
+| ----------------------- | ------------------------------------------ |
+| React                   | User interface development                 |
+| JavaScript (ES Modules) | Frontend application logic                 |
+| Vite                    | Development server and production bundling |
+| TanStack Router         | Client-side routing and route loaders      |
+| TanStack Query          | Server-state and API data management       |
+| Axios                   | HTTP communication with the backend        |
+| Day.js                  | Date and time formatting and calculations  |
+| React Toastify          | Application toast notifications            |
+| Lucide React            | Interface icons                            |
+
+## Backend
+
+| Technology            | Purpose                                    |
+| --------------------- | ------------------------------------------ |
+| Node.js               | JavaScript runtime environment             |
+| Express.js            | Backend framework and REST API development |
+| MongoDB               | NoSQL database                             |
+| Mongoose              | MongoDB schemas and database operations    |
+| JSON Web Tokens (JWT) | User authentication                        |
+| bcryptjs              | Password hashing                           |
+| Express Validator     | Request validation                         |
+| Brevo                 | Email delivery service                     |
+| Helmet                | HTTP security headers                      |
+| CORS                  | Cross-origin request configuration         |
+| Express Rate Limit    | Endpoint abuse and brute-force protection  |
+
+## Development and Documentation
+
+| Technology        | Purpose                      |
+| ----------------- | ---------------------------- |
+| Git               | Version control              |
+| GitHub            | Source code hosting          |
+| Swagger / OpenAPI | REST API documentation       |
+| ESLint            | Frontend code quality checks |
+| Vercel            | Frontend deployment          |
+| Render            | Backend deployment           |
+
+---
+
+# System Architecture
+
+ExamGrid follows a **layered full-stack architecture** with a React frontend and an Express REST API.
+
+Its major components include:
+
+- **Presentation Layer:** React pages provide role-specific interfaces for students, staff, and administrators.
+- **Routing Layer:** TanStack Router manages frontend navigation, layouts, loaders, and search parameters.
+- **API Layer:** Express routes expose versioned endpoints under `/api/v1`.
+- **Authentication Middleware:** JWT verification and role checks protect student, staff, and administrator resources.
+- **Controller Layer:** Controllers coordinate requests and response handling.
+- **Service Layer:** Services implement exam allocation, authentication, account management, and profile-request business logic.
+- **Validation Layer:** Express Validator schemas validate incoming request data.
+- **Data Access Layer:** Mongoose models and MongoDB store users, examinations, and edit-detail requests.
+- **Documentation Layer:** Swagger UI serves the OpenAPI document from `/api-docs`.
+
+The frontend sends credential-enabled requests to the backend with Axios. The backend validates requests, applies role authorization, performs database operations, and returns structured responses.
+
+---
+
+# Project Structure
+
+```text
+exam-room-allocation-system/
+│
+├── client/                         # React frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── routes/
+│   │   │   ├── Admin/
+│   │   │   ├── Staff/
+│   │   │   └── Student/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   ├── main.jsx
+│   │   └── routeTree.jsx
+│   ├── .env
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/                         # Express backend
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── docs/
+│   │   │   └── swagger.yaml
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   │   ├── admin/
+│   │   │   ├── auth/
+│   │   │   ├── exams/
+│   │   │   ├── staff/
+│   │   │   └── student/
+│   │   ├── utils/
+│   │   ├── validators/
+│   │   └── server.js
+│   ├── .env
+│   └── package.json
+│
+├── screenshots/
+├── .gitignore
+├── README.md
+└── LICENSE
+```
+
+---
+
+# Prerequisites
+
+Ensure the following are available before setting up the project:
+
+- Node.js v22 or later.
+- npm v10 or later.
+- Git.
+- A MongoDB database or MongoDB Atlas connection string.
+- A Brevo account and API credentials for password-reset emails.
+- A deployed or local frontend origin for CORS configuration.
+
+---
+
+# Installation
+
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/kelvin-agyeman/exam-room-allocation-system.git
 ```
 
-### Navigate into the project directory
+## 2. Navigate to the Project Directory
 
 ```bash
 cd exam-room-allocation-system
 ```
 
-### Install dependencies
+## 3. Install Backend Dependencies
 
 ```bash
+cd server
 npm install
 ```
 
-### Create a `.env` file using the configuration below.
+## 4. Install Frontend Dependencies
 
-### Start the development server
+Open another terminal from the project root, then run:
+
+```bash
+cd client
+npm install
+```
+
+## 5. Configure Environment Variables
+
+Create the required `.env` files and provide the credentials and configuration values described in [Environment Variables](#environment-variables).
+
+## 6. Run the Application
+
+Start the backend and frontend using the commands in [Running the Project](#running-the-project).
+
+---
+
+# Environment Variables
+
+Create a `.env` file inside the `server/` directory.
+
+```env
+# Application
+NODE_ENV=development
+PORT=5000
+
+# Database
+MONGO_URL=
+
+# Authentication
+JWT_SECRET=
+JWT_LIFETIME=1d
+
+# Frontend URL
+CLIENT_URL=
+
+# Email - Brevo
+BREVO_API_KEY=
+BREVO_SENDER_EMAIL=
+```
+
+Create a `.env` file inside the `client/` directory for production builds:
+
+```env
+VITE_API_URL=
+```
+
+### Environment Variable Reference
+
+| Variable             | Description                                                          | Required                |
+| -------------------- | -------------------------------------------------------------------- | ----------------------- |
+| `VITE_API_URL`       | Base URL of the deployed backend API used by the production frontend | Yes in production       |
+| `NODE_ENV`           | Application environment (`development` or `production`)              | Yes                     |
+| `PORT`               | Port used by the backend server                                      | Yes, defaults to `5000` |
+| `MONGO_URL`          | MongoDB connection string                                            | Yes                     |
+| `JWT_SECRET`         | Secret used to sign and verify JWTs                                  | Yes                     |
+| `JWT_LIFETIME`       | JWT expiry duration, such as `1d`                                    | Yes                     |
+| `CLIENT_URL`         | Frontend origin allowed by CORS and used in password-reset links     | Yes                     |
+| `BREVO_API_KEY`      | Brevo API key used for password-reset emails                         | Yes, for email features |
+| `BREVO_SENDER_EMAIL` | Verified sender email address used by Brevo                          | Yes, for email features |
+
+> Replace every placeholder with actual credentials locally. Never commit real database credentials, JWT secrets, or email API keys.
+
+---
+
+# Running the Project
+
+Run the backend and frontend in separate terminals.
+
+## Backend
+
+From the `server/` directory:
+
+### Development
 
 ```bash
 npm run dev
 ```
 
----
+### Production
 
-## Environment Variables
-
-Create a `.env` file in the root directory and provide values for the following variables:
-
-```env
-PORT=5000
-
-NODE_ENV=development
-
-MONGO_URL=your_mongodb_connection_string
-
-JWT_SECRET=your_jwt_secret
-
-JWT_LIFETIME=1d
-
-GMAIL_USER=your_personal_email@gmail.com
-
-GMAIL_APP_PASSWORD=your_google_app_password
-
-CLIENT_URL=http://localhost:5173
+```bash
+npm start
 ```
 
-> Replace the values above with your own configuration.
+The backend uses port `5000` by default.
+
+## Frontend
+
+From the `client/` directory:
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview
+
+```bash
+npm run preview
+```
+
+The Vite frontend normally runs at `http://localhost:5173`.
 
 ---
 
-## API Documentation
+# API Documentation
 
-Interactive API documentation is available through Swagger UI.
+The backend API is documented using Swagger / OpenAPI.
 
-### Development
+## Development
 
 ```text
 http://localhost:5000/api-docs
 ```
 
-### Production
+## Production
 
 ```text
 https://exam-room-allocation.onrender.com/api-docs
 ```
 
-The documentation includes:
+**Deployed documentation:** [Swagger Documentation](https://exam-room-allocation.onrender.com/api-docs)
 
-- Endpoint descriptions
-- Authentication requirements
-- Request examples
-- Response schemas
-- Example responses
+**API base URL:** [Backend API](https://exam-room-allocation.onrender.com)
 
----
+### Main API Modules
 
-## Authentication
-
-Authentication is implemented using JSON Web Tokens stored in secure HTTP-only cookies.
-
-### Authentication Flow
-
-1. User submits valid login credentials.
-2. The server verifies the credentials.
-3. A signed JWT is generated.
-4. The JWT is stored in a secure HTTP-only cookie.
-5. Protected routes validate the token before granting access.
-
-Authorization is enforced using role-based middleware for Students, Staff, and Administrators.
+| Module         | Description                                                                          |
+| -------------- | ------------------------------------------------------------------------------------ |
+| Authentication | Student, staff, and administrator registration, login, logout, and password recovery |
+| Students       | Current student data, profile updates, and profile-change requests                   |
+| Staff          | Staff profile data and staff-owned examination management                            |
+| Examinations   | Exam retrieval, filtering, creation, updates, and deletion                           |
+| Administration | Student and staff management plus edit-request approval                              |
 
 ---
 
-## Security Features
+# Authentication and Security
 
-The application incorporates several security best practices:
+ExamGrid uses JWT-based authentication and role-based authorization to protect application resources.
 
-- Password hashing using bcrypt
-- JWT authentication with HTTP-only cookies
-- Request validation using Express Validator
-- Input sanitization
-- Environment variable protection
-- Centralized error handling
-- CORS configuration
-- API rate limiting on sensitive endpoints
-- Secure HTTP headers using Helmet
-- Protection against common web vulnerabilities
+Implemented security mechanisms include:
+
+- Password hashing with bcrypt.
+- JWT authentication with tokens stored in HTTP-only cookies.
+- Separate role checks for students, staff, and administrators.
+- Express Validator request schemas.
+- Password-reset tokens with expiration.
+- Centralized request and error handling.
+- CORS configuration for the configured frontend origin.
+- Credentials-enabled frontend Axios requests.
+- Helmet middleware for secure HTTP headers.
+- Rate limiting on authentication and password-recovery endpoints.
+- Production-only secure and cross-site cookie settings.
 
 ---
 
-## Future Improvements
+# Application Workflow
+
+## Student Exam Lookup
+
+1. The student registers or signs in.
+2. The server issues a role-specific JWT in an HTTP-only cookie.
+3. The student opens the dashboard.
+4. The backend matches the student's department, program, level, and index number.
+5. The system finds examinations containing the student's index number in a room-allocation range.
+6. The system calculates the exam status from the date and time.
+7. The dashboard displays the room, room location, and matching exam status.
+
+## Staff Exam Management
+
+1. An administrator registers the staff account.
+2. The staff member signs in.
+3. The staff member creates an exam and adds room-allocation ranges.
+4. The backend validates and stores the examination.
+5. The staff member can search, filter, edit, or delete owned examinations.
+
+## Student Profile Change
+
+1. A student submits an edit-details request with a reason.
+2. The request is stored with a pending status.
+3. An administrator views pending requests.
+4. The administrator approves the request.
+5. The student's index number, department, program, or level is updated.
+
+---
+
+# Database Design
+
+ExamGrid uses **MongoDB** for data storage and **Mongoose** for schema definition and database operations.
+
+### Main Collections
+
+- **Students:** Identity, authentication, academic details, password-reset fields, and timestamps.
+- **Staff:** Staff identity, login information, account details, and timestamps.
+- **Admins:** Administrator identity and authentication details.
+- **Exams:** Course details, academic filters, date and time, exam type, room allocations, creator, status, and timestamps.
+- **Edit Details Requests:** Requested student profile changes, reason, status, and timestamps.
+
+### Relationships
+
+- A staff member can create and manage multiple examinations.
+- An examination references the staff member that created it.
+- An edit-details request references the student that submitted it.
+- Room allocations are embedded in examination documents.
+- Student exam lookup is determined through department, program, level, and index-number range matches.
+
+---
+
+# Testing
+
+The application can be evaluated through functional checks of its main modules and workflows.
+
+### Testing Areas
+
+- **UI Testing:** Student, staff, and administrator forms, navigation, dashboards, and route behavior.
+- **Database Testing:** User, exam, and edit-request creation and updates.
+- **Authentication Testing:** Login, logout, cookie handling, password recovery, and role protection.
+- **Allocation Testing:** Index-number range matching, room selection, and exam status calculations.
+- **Integration Testing:** Communication between React, Express, MongoDB, and Brevo.
+- **System Testing:** Complete registration, exam creation, student lookup, edit-request, and approval workflows.
+
+### API Testing
+
+Postman or another API client can be used to send requests to the backend endpoints and inspect responses.
+
+The repository does not currently define an automated test script in `server/package.json`. Add an automated framework and test commands as the test suite is implemented.
+
+---
+
+# Deployment
+
+The application components can be deployed using the following platforms:
+
+| Component | Platform      | URL                                                      |
+| --------- | ------------- | -------------------------------------------------------- |
+| Frontend  | Vercel        | [ExamGrid](https://exam-grid-ten.vercel.app)             |
+| Backend   | Render        | [Backend API](https://exam-room-allocation.onrender.com) |
+| Database  | MongoDB Atlas | Hosted MongoDB database                                  |
+
+### Deployment Notes
+
+- Configure production environment variables in the relevant hosting dashboards.
+- Set `CLIENT_URL` to the deployed frontend origin.
+- Set `VITE_API_URL` to the deployed backend API origin.
+- Use HTTPS in production so secure, HTTP-only, cross-site cookies work correctly.
+- Configure a verified sender email address and Brevo API key for password recovery.
+- Ensure the hosting database allows connections from the deployed backend.
+
+---
+
+# Available Scripts
+
+## Backend
+
+| Command       | Description                     |
+| ------------- | ------------------------------- |
+| `npm run dev` | Starts the backend with Nodemon |
+| `npm start`   | Starts the backend server       |
+
+## Frontend
+
+| Command           | Description                           |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Starts the Vite development server    |
+| `npm run build`   | Creates the production frontend build |
+| `npm run lint`    | Runs ESLint                           |
+| `npm run preview` | Serves the production build locally   |
+
+See `client/package.json` and `server/package.json` for the complete and current script definitions.
+
+---
+
+# Future Improvements
 
 Potential future enhancements include:
 
-- Email verification
-- Push notifications for examination updates
-- Examination timetable generation
-- QR code-based examination verification
-- Audit logging
-- Automated testing
-- Docker containerization
-- CI/CD pipeline integration
-- Redis caching
-- Background job processing
+- Email verification for student accounts.
+- Push or in-app notifications for examination updates.
+- Automated examination timetable generation.
+- QR-code-based examination verification.
+- CSV or spreadsheet import for students and examinations.
+- Audit logs for administrative changes.
+- Automated unit and integration tests.
+- Docker containerization.
+- CI/CD pipeline integration.
+- Redis caching for frequently accessed schedules.
+- Pagination for large user and examination lists.
+
+---
+
+# Contributions
+
+Contributions, suggestions, and bug reports are welcome.
+
+To contribute:
+
+1. Fork the repository.
+2. Create a branch for your changes.
+3. Implement your changes and test them.
+4. Commit your changes with a descriptive commit message.
+5. Open a pull request describing your contribution.
 
 ---
 
@@ -263,8 +608,6 @@ Software Engineer | Backend Engineering
 
 ---
 
-## License
+# License
 
-This project is licensed under the MIT License.
-
-See the **LICENSE** file for additional information.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
