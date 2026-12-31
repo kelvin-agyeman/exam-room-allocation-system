@@ -235,6 +235,7 @@ exam-room-allocation-system/
 │   │   │   └── student/
 │   │   ├── utils/
 │   │   ├── validators/
+│   │   └── app.js
 │   │   └── server.js
 │   ├── .env
 │   └── package.json
