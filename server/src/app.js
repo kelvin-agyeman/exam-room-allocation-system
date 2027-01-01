@@ -3,6 +3,7 @@ const app = express();
 import morgan from "morgan";
 
 //router imports
+import healthRouter from "./routes/healthRouter.js";
 import examsRouter from "./routes/examsRouter.js";
 import authRouter from "./routes/authRouter.js";
 import studentRouter from "./routes/studentRouter.js";
@@ -53,6 +54,7 @@ app.use(
   }),
 );
 
+app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/exams", examsRouter);
 app.use("/api/v1/student", authenticateStudent, studentRouter);
