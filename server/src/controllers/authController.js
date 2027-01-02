@@ -47,6 +47,7 @@ export const studentLogin = async (req, res) => {
   const oneDay = 1000 * 60 * 60 * 24;
   res.cookie("token", result.token, {
     httpOnly: true,
+    signed: true,
     expires: new Date(Date.now() + oneDay),
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -65,6 +66,7 @@ export const staffLogin = async (req, res) => {
   const oneDay = 1000 * 60 * 60 * 24;
   res.cookie("token", result.token, {
     httpOnly: true,
+    signed: true,
     expires: new Date(Date.now() + oneDay),
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -83,6 +85,7 @@ export const adminLogin = async (req, res) => {
   const oneDay = 1000 * 60 * 60 * 24;
   res.cookie("token", result.token, {
     httpOnly: true,
+    signed: true,
     expires: new Date(Date.now() + oneDay),
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
@@ -121,6 +124,7 @@ export const resetPassword = async (req, res) => {
 export const logout = (req, res) => {
   res.cookie("token", "logout", {
     httpOnly: true,
+    signed: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     expires: new Date(Date.now()),

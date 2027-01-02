@@ -315,6 +315,7 @@ MONGO_URL=
 
 # Authentication
 JWT_SECRET=
+COOKIE_SECRET=
 JWT_LIFETIME=1d
 
 # Frontend URL
@@ -340,12 +341,13 @@ VITE_API_URL=
 | `PORT`               | Port used by the backend server                                      | Yes, defaults to `5000` |
 | `MONGO_URL`          | MongoDB connection string                                            | Yes                     |
 | `JWT_SECRET`         | Secret used to sign and verify JWTs                                  | Yes                     |
+| `COOKIE_SECRET`      | Secret used to sign and verify authentication cookies                | Yes                     |
 | `JWT_LIFETIME`       | JWT expiry duration, such as `1d`                                    | Yes                     |
 | `CLIENT_URL`         | Frontend origin allowed by CORS and used in password-reset links     | Yes                     |
 | `BREVO_API_KEY`      | Brevo API key used for password-reset emails                         | Yes, for email features |
 | `BREVO_SENDER_EMAIL` | Verified sender email address used by Brevo                          | Yes, for email features |
 
-> Replace every placeholder with actual credentials locally. Never commit real database credentials, JWT secrets, or email API keys.
+> Replace every placeholder with actual credentials locally. Never commit real database credentials, JWT or cookie secrets, or email API keys.
 
 ---
 

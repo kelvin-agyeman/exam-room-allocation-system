@@ -1,97 +1,41 @@
 import { StatusCodes } from "http-status-codes";
 import { verifyJWT } from "../utils/tokenUtils.js";
 
-export const authenticateStudent = async (req, res, next) => {
-  const { token } = req.cookies;
-  if (!token) {
+export const authenticateUser = (req, res, next) => {
+  const token = req.signedCookies?.token;
+  if (typeof token !== "string" || token.length === 0) {
     return res
       .status(StatusCodes.UNAUTHORIZED)
       .json({ msg: "authentication invalid" });
   }
 
+  let decodedUser;
   try {
-    const decodedStudent = verifyJWT(token);
-
-    if (decodedStudent.role !== "student") {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({ msg: "Student access only" });
-    }
-
-    const { userId, indexNumber, departmentCode, program, level } =
-      decodedStudent;
-    req.user = {
-      userId,
-      indexNumber,
-      departmentCode,
-      program,
-      level,
-    };
-
-    next();
-  } catch (error) {
+    decodedUser = verifyJWT(token);
+  } catch {
     return res
       .status(StatusCodes.UNAUTHORIZED)
       .json({ msg: "authentication invalid" });
   }
+
+  const user = { ...decodedUser };
+  delete user.iat;
+  delete user.exp;
+  req.user = user;
+  return next();
 };
 
-export const authenticateStaff = async (req, res, next) => {
-  const { token } = req.cookies;
-  if (!token) {
-    return res
-      .status(StatusCodes.UNAUTHORIZED)
-      .json({ msg: "authentication invalid" });
-  }
-
-  try {
-    const decodedStaff = verifyJWT(token);
-
-    if (decodedStaff.role !== "staff") {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({ msg: "Staff access only" });
+export const authorizeRoles =
+  (...allowedRoles) =>
+  (req, res, next) => {
+    if (allowedRoles.includes(req.user?.role)) {
+      return next();
     }
 
-    const { userId, staffID } = decodedStaff;
-    req.user = {
-      userId,
-      staffID,
-    };
-    next();
-  } catch (error) {
+    const roleNames = allowedRoles.map(
+      (role) => `${role[0].toUpperCase()}${role.slice(1)}`,
+    );
     return res
-      .status(StatusCodes.UNAUTHORIZED)
-      .json({ msg: "authentication invalid" });
-  }
-};
-
-export const authenticateAdmin = async (req, res, next) => {
-  const { token } = req.cookies;
-  if (!token) {
-    return res
-      .status(StatusCodes.UNAUTHORIZED)
-      .json({ msg: "authentication invalid" });
-  }
-
-  try {
-    const decodedAdmin = verifyJWT(token);
-
-    if (decodedAdmin.role !== "admin") {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({ msg: "Admin access only" });
-    }
-
-    const { userId, username } = decodedAdmin;
-    req.user = {
-      userId,
-      username,
-    };
-    next();
-  } catch (error) {
-    return res
-      .status(StatusCodes.UNAUTHORIZED)
-      .json({ msg: "authentication invalid" });
-  }
-};
+      .status(StatusCodes.FORBIDDEN)
+      .json({ msg: `${roleNames.join(" or ")} access only` });
+  };

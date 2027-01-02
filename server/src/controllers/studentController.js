@@ -35,6 +35,7 @@ export const sendEditDetailsRequest = async (req, res) => {
 
   res.cookie("token", "logout", {
     httpOnly: true,
+    signed: true,
     expires: new Date(Date.now()),
   });
 

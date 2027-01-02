@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 const app = express();
 import morgan from "morgan";
@@ -17,9 +18,8 @@ import { errorHandlerMiddleware } from "./middleware/errorHandler.js";
 //cookie-parser
 import cookieParser from "cookie-parser";
 import {
-  authenticateAdmin,
-  authenticateStaff,
-  authenticateStudent,
+  authenticateUser,
+  authorizeRoles,
 } from "./middleware/authMiddleware.js";
 
 // security imports
@@ -42,7 +42,7 @@ if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
 
-app.use(cookieParser());
+app.use(cookieParser(process.env.COOKIE_SECRET));
 app.use(express.json());
 app.use(helmet());
 app.set("trust proxy", 1);
@@ -57,9 +57,24 @@ app.use(
 app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/exams", examsRouter);
-app.use("/api/v1/student", authenticateStudent, studentRouter);
-app.use("/api/v1/staff", authenticateStaff, staffRouter);
-app.use("/api/v1/admin", authenticateAdmin, adminRouter);
+app.use(
+  "/api/v1/student",
+  authenticateUser,
+  authorizeRoles("student"),
+  studentRouter,
+);
+app.use(
+  "/api/v1/staff",
+  authenticateUser,
+  authorizeRoles("staff"),
+  staffRouter,
+);
+app.use(
+  "/api/v1/admin",
+  authenticateUser,
+  authorizeRoles("admin"),
+  adminRouter,
+);
 
 // Initialize Swagger UI
 app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));

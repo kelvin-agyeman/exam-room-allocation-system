@@ -20,7 +20,10 @@ import {
   loginStaffSchema,
   registerLoginAdminSchema,
 } from "../validators/authValidator.js";
-import { authenticateAdmin } from "../middleware/authMiddleware.js";
+import {
+  authenticateUser,
+  authorizeRoles,
+} from "../middleware/authMiddleware.js";
 
 const apiLimiter = rateLimiter({
   windowMs: 1000 * 60 * 15,
@@ -43,7 +46,12 @@ router
   .post(apiLimiter, validate(registerStudentSchema), registerStudent);
 router
   .route("/staff/register")
-  .post(authenticateAdmin, validate(registerStaffSchema), registerStaff);
+  .post(
+    authenticateUser,
+    authorizeRoles("admin"),
+    validate(registerStaffSchema),
+    registerStaff,
+  );
 router
   .route("/admin/register")
   .post(apiLimiter, validate(registerLoginAdminSchema), registerAdmin);
